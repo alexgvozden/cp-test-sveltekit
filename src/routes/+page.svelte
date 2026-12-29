@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { tipAt } from '#lib/tips';
+  import { tips, tipAt } from '#lib/tips';
   let index = $state(0);
   let shown = $state(tipAt(0));
   function next() {
-    index += 1;
+    index = (index + 1) % tips.length;
     shown = tipAt(index);
   }
 </script>
