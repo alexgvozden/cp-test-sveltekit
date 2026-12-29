@@ -8,5 +8,6 @@ export const tips: Tip[] = [
 
 /** The tip shown after `index` presses. */
 export function tipAt(index: number): string {
-  return tips[index].title + ': ' + tips[index].text;
+  const tip = tips[((index % tips.length) + tips.length) % tips.length];
+  return tip.title + ': ' + tip.text;
 }
